@@ -1,0 +1,4 @@
+function showPage(id){document.querySelectorAll('main .panel').forEach(p=>p.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+function selectExam(name){document.getElementById('examMessage').textContent=name+' પસંદ થઈ. વિષયવાર અભ્યાસ સામગ્રી ટૂંક સમયમાં ઉમેરાશે.';showPage('home');}
+function checkAnswer(button,correct){document.getElementById('answerResult').textContent=correct?'સાચો જવાબ!':'ફરી પ્રયત્ન કરો.';document.getElementById('answerResult').style.color=correct?'green':'#b42318';}
+function demoChat(){const q=document.getElementById('chatQuestion').value.trim();document.getElementById('chatResult').textContent=q?'આ ડેમોમાં AI સર્વર જોડાયેલ નથી. AI જવાબો માટે backend/API જોડવાનું બાકી છે.':'કૃપા કરીને પ્રશ્ન લખો.';}

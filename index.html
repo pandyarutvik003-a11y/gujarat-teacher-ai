@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="gu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1457c5">
+  <meta name="description" content="ગુજરાતના શિક્ષકો અને પરીક્ષાર્થીઓ માટે Gujarat Teacher AI">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>Gujarat Teacher AI</title>
+</head>
+<body>
+  <header><div class="brand">📘 Gujarat Teacher AI</div><span class="tag">શિક્ષક પરીક્ષા તૈયારી</span></header>
+  <main>
+    <section class="hero">
+      <h1>તમારી શિક્ષક પરીક્ષાની તૈયારી હવે સરળ</h1>
+      <p>TET-1 · TET-2 · TAT-1 · TAT-2</p>
+      <div class="actions"><button onclick="showPage('practice')">MCQ પ્રેક્ટિસ</button><button class="secondary" onclick="showPage('premium')">Premium જુઓ</button></div>
+    </section>
+    <nav>
+      <button onclick="showPage('home')">હોમ</button><button onclick="showPage('practice')">પ્રેક્ટિસ</button><button onclick="showPage('chat')">AI Chat</button><button onclick="showPage('premium')">Premium</button>
+    </nav>
+    <section id="home" class="panel">
+      <h2>પરીક્ષા પસંદ કરો</h2>
+      <div class="grid">
+        <button class="exam" onclick="selectExam('TET-1')">TET-1</button>
+        <button class="exam" onclick="selectExam('TET-2')">TET-2</button>
+        <button class="exam" onclick="selectExam('TAT-1')">TAT-1</button>
+        <button class="exam" onclick="selectExam('TAT-2')">TAT-2</button>
+      </div>
+      <p id="examMessage" class="muted">તમારી પરીક્ષા પસંદ કરો.</p>
+    </section>
+    <section id="practice" class="panel hidden">
+      <h2>MCQ પ્રેક્ટિસ</h2>
+      <p>નમૂનાના પ્રશ્નો અહીંથી શરૂ કરો. વિષયવાર પ્રશ્નબેંક આગળથી ઉમેરવામાં આવશે.</p>
+      <div class="question">શિક્ષણનો મુખ્ય હેતુ શું છે?</div>
+      <button class="answer" onclick="checkAnswer(this,false)">માત્ર યાદશક્તિ વધારવી</button>
+      <button class="answer" onclick="checkAnswer(this,true)">વિદ્યાર્થીનો સર્વાંગી વિકાસ</button>
+      <button class="answer" onclick="checkAnswer(this,false)">માત્ર પરીક્ષા પાસ કરાવવી</button>
+      <p id="answerResult" class="muted"></p>
+    </section>
+    <section id="chat" class="panel hidden">
+      <h2>Premium AI Chat</h2>
+      <p>આ હાલનો ડેમો છે. વાસ્તવિક AI જવાબો માટે સુરક્ષિત server અને AI API જોડવાનું બાકી છે.</p>
+      <textarea id="chatQuestion" placeholder="તમારો પ્રશ્ન લખો..." rows="3"></textarea>
+      <button onclick="demoChat()">મોકલો</button>
+      <p id="chatResult" class="muted"></p>
+    </section>
+    <section id="premium" class="panel hidden">
+      <h2>Premium પ્લાન</h2>
+      <div class="plans">
+        <article><h3>Monthly</h3><strong>₹99</strong><p>દર મહિને</p></article>
+        <article><h3>Yearly</h3><strong>₹999</strong><p>દર વર્ષે</p></article>
+      </div>
+      <p class="muted">આ કિંમતો પ્રસ્તાવિત છે. ચુકવણી / subscription હજી જોડાયેલ નથી.</p>
+    </section>
+    <footer>© Gujarat Teacher AI · પ્રારંભિક વેબ એપ ડેમો</footer>
+  </main>
+  <script src="app.js"></script>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');</script>
+</body>
+</html>
