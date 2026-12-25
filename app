@@ -1,4 +1,3 @@
-
 async function demoChat() {
   const q = document.getElementById('chatQuestion').value.trim();
   const result = document.getElementById('chatResult');
