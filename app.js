@@ -1,4 +1,35 @@
-function showPage(id){document.querySelectorAll('main .panel').forEach(p=>p.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
-function selectExam(name){document.getElementById('examMessage').textContent=name+' પસંદ થઈ. વિષયવાર અભ્યાસ સામગ્રી ટૂંક સમયમાં ઉમેરાશે.';showPage('home');}
-function checkAnswer(button,correct){document.getElementById('answerResult').textContent=correct?'સાચો જવાબ!':'ફરી પ્રયત્ન કરો.';document.getElementById('answerResult').style.color=correct?'green':'#b42318';}
-function demoChat(){const q=document.getElementById('chatQuestion').value.trim();document.getElementById('chatResult').textContent=q?'આ ડેમોમાં AI સર્વર જોડાયેલ નથી. AI જવાબો માટે backend/API જોડવાનું બાકી છે.':'કૃપા કરીને પ્રશ્ન લખો.';}
+
+async function demoChat() {
+  const q = document.getElementById('chatQuestion').value.trim();
+  const result = document.getElementById('chatResult');
+
+  if (!q) {
+    result.textContent = 'કૃપા કરીને પ્રશ્ન લખો.';
+    return;
+  }
+
+  result.textContent = 'AI જવાબ તૈયાર કરી રહ્યું છે...';
+
+  try {
+    const response = await fetch(
+      'https://gujarat-teacher-ai.edupandya.workers.dev/chat',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ message: q })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || 'AI Server error');
+    }
+
+    result.textContent = data.reply || 'જવાબ મળ્યો નથી.';
+  } catch (error) {
+    result.textContent = 'AI જોડાણમાં સમસ્યા: ' + error.message;
+  }
+}
