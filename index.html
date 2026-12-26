@@ -2,61 +2,106 @@
 <html lang="gu">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#1457c5">
-  <meta name="description" content="ગુજરાતના શિક્ષકો અને પરીક્ષાર્થીઓ માટે Gujarat Teacher AI">
-  <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#164e63">
+  <meta name="description" content="ગુજરાતી શિક્ષક અને TET/TAT પરીક્ષા તૈયારી માટેનું પ્લેટફોર્મ">
   <title>Gujarat Teacher AI</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header><div class="brand">📘 Gujarat Teacher AI</div><span class="tag">શિક્ષક પરીક્ષા તૈયારી</span></header>
-  <main>
+  <header class="topbar">
+    <div class="brand-mark">GT</div>
+    <div><strong>Gujarat Teacher AI</strong><small>શિક્ષક અને પરીક્ષા તૈયારી</small></div>
+    <button class="icon-btn" id="installBtn" hidden aria-label="Install app">⬇</button>
+  </header>
+
+  <main class="container">
     <section class="hero">
-      <h1>તમારી શિક્ષક પરીક્ષાની તૈયારી હવે સરળ</h1>
-      <p>TET-1 · TET-2 · TAT-1 · TAT-2</p>
-      <div class="actions"><button onclick="showPage('practice')">MCQ પ્રેક્ટિસ</button><button class="secondary" onclick="showPage('premium')">Premium જુઓ</button></div>
+      <p class="eyebrow">WELCOME TEACHER</p>
+      <h1>તમારી શિક્ષણ તૈયારી,<br>હવે એક જ જગ્યાએ.</h1>
+      <p>TET-1, TET-2, TAT-1 અને TAT-2 માટે અભ્યાસ અને પ્રેક્ટિસ.</p>
+      <div class="hero-pills"><span>ગુજરાતી</span><span>Free + Premium</span><span>મોબાઇલ એપ</span></div>
     </section>
-    <nav>
-      <button onclick="showPage('home')">હોમ</button><button onclick="showPage('practice')">પ્રેક્ટિસ</button><button onclick="showPage('chat')">AI Chat</button><button onclick="showPage('premium')">Premium</button>
-    </nav>
-    <section id="home" class="panel">
+
+    <section id="home" class="page active">
+      <h2>મુખ્ય સુવિધાઓ</h2>
+      <div class="tiles">
+        <button class="tile" data-page="exams"><span>📚</span><b>પરીક્ષા પસંદ કરો</b><small>TET / TAT</small></button>
+        <button class="tile" data-page="materials"><span>📖</span><b>અભ્યાસ સામગ્રી</b><small>નોટ્સ અને પાઠ</small></button>
+        <button class="tile" data-page="questions"><span>❓</span><b>પ્રશ્ન બેંક</b><small>MCQ પ્રેક્ટિસ</small></button>
+        <button class="tile" data-page="mock"><span>📝</span><b>મોક ટેસ્ટ</b><small>પરીક્ષા અભ્યાસ</small></button>
+        <button class="tile" data-page="chat"><span>🤖</span><b>AI ચેટ</b><small>AI સહાયક</small></button>
+        <button class="tile" data-page="profile"><span>👤</span><b>મારું એકાઉન્ટ</b><small>પ્રોફાઇલ</small></button>
+      </div>
+      <div class="notice"><b>શરૂઆત કરો</b><p>નીચેના મેનુમાંથી કોઈ વિભાગ પસંદ કરો. દરેક બટન હવે સંબંધિત વિભાગ ખોલશે.</p></div>
+    </section>
+
+    <section id="exams" class="page">
+      <button class="back" data-page="home">← પાછા જાઓ</button>
       <h2>પરીક્ષા પસંદ કરો</h2>
-      <div class="grid">
-        <button class="exam" onclick="selectExam('TET-1')">TET-1</button>
-        <button class="exam" onclick="selectExam('TET-2')">TET-2</button>
-        <button class="exam" onclick="selectExam('TAT-1')">TAT-1</button>
-        <button class="exam" onclick="selectExam('TAT-2')">TAT-2</button>
+      <div class="choice-list">
+        <button class="choice" data-exam="TET-1">TET-1 <span>→</span></button>
+        <button class="choice" data-exam="TET-2">TET-2 <span>→</span></button>
+        <button class="choice" data-exam="TAT-1">TAT-1 <span>→</span></button>
+        <button class="choice" data-exam="TAT-2">TAT-2 <span>→</span></button>
       </div>
-      <p id="examMessage" class="muted">તમારી પરીક્ષા પસંદ કરો.</p>
+      <p id="examStatus" class="status" aria-live="polite">તમારી પરીક્ષા પસંદ કરો.</p>
     </section>
-    <section id="practice" class="panel hidden">
-      <h2>MCQ પ્રેક્ટિસ</h2>
-      <p>નમૂનાના પ્રશ્નો અહીંથી શરૂ કરો. વિષયવાર પ્રશ્નબેંક આગળથી ઉમેરવામાં આવશે.</p>
-      <div class="question">શિક્ષણનો મુખ્ય હેતુ શું છે?</div>
-      <button class="answer" onclick="checkAnswer(this,false)">માત્ર યાદશક્તિ વધારવી</button>
-      <button class="answer" onclick="checkAnswer(this,true)">વિદ્યાર્થીનો સર્વાંગી વિકાસ</button>
-      <button class="answer" onclick="checkAnswer(this,false)">માત્ર પરીક્ષા પાસ કરાવવી</button>
-      <p id="answerResult" class="muted"></p>
+
+    <section id="materials" class="page">
+      <button class="back" data-page="home">← પાછા જાઓ</button>
+      <h2>અભ્યાસ સામગ્રી</h2>
+      <div class="content-card"><b>વિષયવાર નોટ્સ</b><p>ગુજરાતી, ગણિત, પર્યાવરણ, બાળ વિકાસ અને શિક્ષણશાસ્ત્ર.</p><span class="tag">સામગ્રી ઉમેરવાની બાકી</span></div>
+      <div class="content-card"><b>પાઠ આયોજન</b><p>ધોરણ અને વિષય પ્રમાણે પાઠ આયોજન માટે વિભાગ.</p><span class="tag">સામગ્રી ઉમેરવાની બાકી</span></div>
     </section>
-    <section id="chat" class="panel hidden">
-      <h2>Premium AI Chat</h2>
-      <p>વાસ્તવિક AI જવાબો માટે સુરક્ષિત server અને AI API જોડવાનું બાકી છે.</p>
-      <textarea id="chatQuestion" placeholder="તમારો પ્રશ્ન લખો..." rows="3"></textarea>
-      <button onclick="demoChat()">મોકલો</button>
-      <p id="chatResult" class="muted"></p>
-    </section>
-    <section id="premium" class="panel hidden">
-      <h2>Premium પ્લાન</h2>
-      <div class="plans">
-        <article><h3>Monthly</h3><strong>₹99</strong><p>દર મહિને</p></article>
-        <article><h3>Yearly</h3><strong>₹999</strong><p>દર વર્ષે</p></article>
+
+    <section id="questions" class="page">
+      <button class="back" data-page="home">← પાછા જાઓ</button>
+      <h2>પ્રશ્ન બેંક</h2>
+      <div class="content-card">
+        <b>નમૂના MCQ</b>
+        <p>બાળકના સર્વાંગી વિકાસમાં કયું પરિબળ મહત્વનું છે?</p>
+        <div class="answers">
+          <button class="answer" data-correct="false">માત્ર શારીરિક વિકાસ</button>
+          <button class="answer" data-correct="true">શારીરિક, માનસિક અને સામાજિક વિકાસ</button>
+          <button class="answer" data-correct="false">માત્ર યાદશક્તિ</button>
+        </div>
+        <p id="answerStatus" class="status" aria-live="polite"></p>
       </div>
-      <p class="muted">આ કિંમતો પ્રસ્તાવિત છે. ચુકવણી / subscription હજી જોડાયેલ નથી.</p>
     </section>
-    <footer>© Gujarat Teacher AI · પ્રારંભિક વેબ એપ ડેમો</footer>
+
+    <section id="mock" class="page">
+      <button class="back" data-page="home">← પાછા જાઓ</button>
+      <h2>મોક ટેસ્ટ</h2>
+      <div class="content-card"><b>ટેસ્ટ મોડ્યુલ</b><p>સમયમર્યાદા, પ્રશ્નો, સ્કોર અને પરિણામનો વિભાગ તૈયાર છે. સંપૂર્ણ ટેસ્ટ ડેટા પછી ઉમેરાશે.</p></div>
+    </section>
+
+    <section id="chat" class="page">
+      <button class="back" data-page="home">← પાછા જાઓ</button>
+      <h2>AI શિક્ષક સહાયક</h2>
+      <div class="chat-box">
+        <div class="bot-bubble">નમસ્તે! હું Gujarat Teacher AI છું. AI સર્વર જોડાયા પછી હું તમારા પ્રશ્નોના જવાબ આપીશ.</div>
+        <label for="chatInput">તમારો પ્રશ્ન લખો</label>
+        <textarea id="chatInput" rows="4" placeholder="ઉદાહરણ: સમન્વયના હેતુ સમજાવો..."></textarea>
+        <button id="sendChat" class="primary">મોકલો</button>
+        <p id="chatStatus" class="status" aria-live="polite">AI backend જોડવાનું આગળનું પગલું બાકી છે.</p>
+      </div>
+    </section>
+
+    <section id="profile" class="page">
+      <button class="back" data-page="home">← પાછા જાઓ</button>
+      <h2>મારું એકાઉન્ટ</h2>
+      <div class="content-card"><b>Free સભ્યપદ</b><p>હાલમાં એકાઉન્ટ અને Premium payment સક્રિય નથી.</p><span class="tag">આગળના તબક્કામાં</span></div>
+    </section>
   </main>
+
+  <nav class="bottom-nav" aria-label="મુખ્ય મેનુ">
+    <button data-page="home" class="nav-item selected"><span>⌂</span>હોમ</button>
+    <button data-page="exams" class="nav-item"><span>▤</span>પરીક્ષા</button>
+    <button data-page="materials" class="nav-item"><span>▣</span>મટિરિયલ</button>
+    <button data-page="chat" class="nav-item"><span>✦</span>AI ચેટ</button>
+  </nav>
   <script src="app.js"></script>
-  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');</script>
 </body>
 </html>
