@@ -1,78 +1,64 @@
-const ALLOWED_ORIGIN = "https://pandyarutvik003-a11y.github.io";
+function showPage(pageId) {
+  document.querySelectorAll("main .panel").forEach(panel => {
+    panel.classList.add("hidden");
+  });
 
-export default {
-  async fetch(request, env) {
-    const origin = request.headers.get("Origin") || "";
+  const page = document.getElementById(pageId);
+  if (page) page.classList.remove("hidden");
+}
 
-    const headers = {
-      "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
-      "Access-Control-Allow-Methods": "POST, OPTIONS, GET",
-      "Access-Control-Allow-Headers": "Content-Type",
-      "Content-Type": "application/json"
-    };
+function selectExam(exam) {
+  const message = document.getElementById("examMessage");
+  if (message) {
+    message.textContent = exam + " પસંદ કરેલી છે.";
+  }
+}
 
-    const json = (data, status = 200) =>
-      new Response(JSON.stringify(data), { status, headers });
+function checkAnswer(button, correct) {
+  const result = document.getElementById("answerResult");
 
-    if (request.method === "OPTIONS") {
-      return new Response(null, { headers });
-    }
+  if (result) {
+    result.textContent = correct
+      ? "સાચો જવાબ! શાબાશ."
+      : "જવાબ ખોટો છે. ફરી પ્રયત્ન કરો.";
+  }
+}
 
-    if (request.method === "GET") {
-      return json({ status: "Gujarat Teacher AI backend ready" });
-    }
+async function demoChat() {
+  const input = document.getElementById("chatQuestion");
+  const result = document.getElementById("chatResult");
+  const question = input ? input.value.trim() : "";
 
-    if (origin && origin !== ALLOWED_ORIGIN) {
-      return json({ error: "Origin not allowed" }, 403);
-    }
+  if (!result) return;
 
-    const url = new URL(request.url);
+  if (!question) {
+    result.textContent = "કૃપા કરીને પ્રશ્ન લખો.";
+    return;
+  }
 
-    if (url.pathname !== "/chat" || request.method !== "POST") {
-      return json({ error: "Invalid endpoint" }, 404);
-    }
+  result.textContent = "AI જવાબ તૈયાર કરી રહ્યું છે...";
 
-    if (!env.OPENAI_API_KEY) {
-      return json({ error: "API key missing" }, 500);
-    }
-
-    try {
-      const body = await request.json();
-      const question = String(body.question || "").trim();
-
-      if (!question) return json({ error: "પ્રશ્ન લખો." }, 400);
-
-      const ai = await fetch("https://api.openai.com/v1/responses", {
+  try {
+    const response = await fetch(
+      "https://gujarat-teacher-ai.edupandya.workers.dev/chat",
+      {
         method: "POST",
         headers: {
-          "Authorization": `Bearer ${env.OPENAI_API_KEY}`,
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({
-          model: "gpt-6.3-astra",
-          instructions: "તમે Gujarat Teacher AI છો. હંમેશાં સરળ અને સ્પષ્ટ ગુજરાતીમાં જવાબ આપો. TET-1, TET-2, TAT-1, TAT-2 અને શિક્ષણ સંબંધિત પ્રશ્નોમાં મદદ કરો.",
-          input: question,
-          max_output_tokens: 1200
-        })
-      });
-
-      const data = await ai.json();
-
-      if (!ai.ok) {
-        return json({ error: data.error?.message || "AI API error" }, ai.status);
+        body: JSON.stringify({ question })
       }
+    );
 
-      const reply = (data.output || [])
-        .filter(x => x.type === "message")
-        .flatMap(x => x.content || [])
-        .filter(x => x.type === "output_text")
-        .map(x => x.text)
-        .join("\n");
+    const data = await response.json();
 
-      return json({ reply: reply || "જવાબ મળ્યો નથી." });
-
-    } catch (error) {
-      return json({ error: error.message }, 500);
+    if (!response.ok) {
+      throw new Error(data.error || "Server error");
     }
+
+    result.textContent = data.reply || "જવાબ મળ્યો નથી.";
+
+  } catch (error) {
+    result.textContent = "ભૂલ: " + error.message;
   }
-};
+}
